@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Racetrack Builder</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1>Racetrack Builder</h1>
+            <div class="track-info">
+                <div class="info-box">
+                    <span>Total Length:</span>
+                    <span id="total-length">0 m</span>
+                </div>
+                <div class="info-box">
+                    <span>Total Width:</span>
+                    <span id="total-width">0 m</span>
+                </div>
+                <div class="info-box">
+                    <span>Enclosing Rectangle:</span>
+                    <span id="enclosing-rect">0m × 0m</span>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <section class="builder-section">
+                <h2>Track Builder</h2>
+                <div class="builder-container">
+                    <div class="segments-panel">
+                        <h3>Available Segments</h3>
+                        <div class="segments-list" id="segments-list">
+                            <!-- Segments will be added by JavaScript -->
+                        </div>
+                        <button id="clear-track" class="btn btn-secondary">Clear Track</button>
+                    </div>
+
+                    <div class="track-canvas-container">
+                        <div class="canvas-header">
+                            <h3>Track Preview</h3>
+                            <div class="canvas-controls">
+                                <button id="undo" class="btn btn-secondary" disabled>Undo</button>
+                                <button id="redo" class="btn btn-secondary" disabled>Redo</button>
+                            </div>
+                        </div>
+                        <canvas id="track-canvas" width="800" height="500"></canvas>
+                        <div class="canvas-footer">
+                            <div class="segment-info">
+                                Selected: <span id="selected-segment">None</span>
+                            </div>
+                            <div class="canvas-actions">
+                                <button id="delete-selected" class="btn btn-danger" disabled>Delete Selected</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="properties-panel">
+                        <h3>Segment Properties</h3>
+                        <div class="properties-form" id="properties-form">
+                            <!-- Properties will be added by JavaScript -->
+                        </div>
+                        <div class="cost-summary">
+                            <h3>Cost Calculation</h3>
+                            <div class="cost-item">
+                                <span>Material Cost:</span>
+                                <span id="material-cost">$0</span>
+                            </div>
+                            <div class="cost-item">
+                                <span>Labor Cost:</span>
+                                <span id="labor-cost">$0</span>
+                            </div>
+                            <div class="cost-item total">
+                                <span>Total Cost:</span>
+                                <span id="total-cost">$0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Racetrack Builder v1.0 | Drag segments to build track</p>
+        </footer>
+    </div>
+
+    <script src="app.js" type="module"></script>
+</body>
+</html>
